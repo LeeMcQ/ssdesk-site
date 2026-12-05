@@ -1,0 +1,443 @@
+{
+ "version": 1,
+ "stills": [
+  {
+   "id": "B-901",
+   "name": "Open Bible – lamp light",
+   "tags": [
+    "bible",
+    "open bible",
+    "calm"
+   ],
+   "set": null,
+   "use": [
+    "bible"
+   ],
+   "tone": "dark",
+   "fg": "#FFFFFF",
+   "acc": "#F2CF7A",
+   "file": "stills/B-901.jpg",
+   "thumb": "thumbs/B-901.jpg",
+   "bytes": 110337,
+   "lum": 0.042,
+   "dim": 0
+  },
+  {
+   "id": "B-902",
+   "name": "Open Bible – morning light",
+   "tags": [
+    "bible",
+    "open bible",
+    "calm"
+   ],
+   "set": null,
+   "use": [
+    "bible"
+   ],
+   "tone": "dark",
+   "fg": "#FFFFFF",
+   "acc": "#BFD4FF",
+   "file": "stills/B-902.jpg",
+   "thumb": "thumbs/B-902.jpg",
+   "bytes": 105995,
+   "lum": 0.041,
+   "dim": 0
+  }
+ ],
+ "motion": [
+  {
+   "id": "deep-blue",
+   "name": "Deep blue",
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "tags": [
+    "abstract",
+    "blue"
+   ],
+   "speed": "slow",
+   "set": null,
+   "file": "deep-blue.mp4",
+   "thumb": "thumbs/deep-blue.jpg",
+   "bytes": 571501
+  },
+  {
+   "id": "warm-gold",
+   "name": "Warm gold",
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "tags": [
+    "abstract",
+    "gold"
+   ],
+   "speed": "slow",
+   "set": null,
+   "file": "warm-gold.mp4",
+   "thumb": "thumbs/warm-gold.jpg",
+   "bytes": 556690
+  },
+  {
+   "id": "quiet-green",
+   "name": "Quiet green",
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "tags": [
+    "abstract",
+    "green"
+   ],
+   "speed": "slow",
+   "set": null,
+   "file": "quiet-green.mp4",
+   "thumb": "thumbs/quiet-green.jpg",
+   "bytes": 583000
+  },
+  {
+   "id": "evening-purple",
+   "name": "Evening purple",
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "tags": [
+    "abstract",
+    "purple"
+   ],
+   "speed": "slow",
+   "set": null,
+   "file": "evening-purple.mp4",
+   "thumb": "thumbs/evening-purple.jpg",
+   "bytes": 534602
+  },
+  {
+   "id": "M-901",
+   "name": "Soft shapes – navy and gold",
+   "tags": [
+    "abstract",
+    "modern",
+    "blue",
+    "gold"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-901.mp4",
+   "thumb": "thumbs/M-901.jpg",
+   "bytes": 909820,
+   "lum": 0.246,
+   "dim": 0
+  },
+  {
+   "id": "M-902",
+   "name": "Soft shapes – plum and amber",
+   "tags": [
+    "abstract",
+    "modern",
+    "purple",
+    "warm"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-902.mp4",
+   "thumb": "thumbs/M-902.jpg",
+   "bytes": 795615,
+   "lum": 0.157,
+   "dim": 0
+  },
+  {
+   "id": "M-903",
+   "name": "Soft shapes – green",
+   "tags": [
+    "abstract",
+    "creation",
+    "green"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-903.mp4",
+   "thumb": "thumbs/M-903.jpg",
+   "bytes": 936316,
+   "lum": 0.241,
+   "dim": 0
+  },
+  {
+   "id": "M-904",
+   "name": "Rising light – gold",
+   "tags": [
+    "praise",
+    "particles",
+    "gold"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-904.mp4",
+   "thumb": "thumbs/M-904.jpg",
+   "bytes": 1033563,
+   "lum": 0.031,
+   "dim": 0
+  },
+  {
+   "id": "M-905",
+   "name": "Rising light – praise",
+   "tags": [
+    "praise",
+    "particles",
+    "gold",
+    "youth"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "lively",
+   "file": "motion/M-905.mp4",
+   "thumb": "thumbs/M-905.jpg",
+   "bytes": 2053890,
+   "lum": 0.035,
+   "dim": 0
+  },
+  {
+   "id": "M-906",
+   "name": "Line waves – white on navy",
+   "tags": [
+    "abstract",
+    "modern",
+    "lines",
+    "blue"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-906.mp4",
+   "thumb": "thumbs/M-906.jpg",
+   "bytes": 997758,
+   "lum": 0.011,
+   "dim": 0
+  },
+  {
+   "id": "M-907",
+   "name": "Line waves – gold",
+   "tags": [
+    "abstract",
+    "modern",
+    "lines",
+    "gold",
+    "youth"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "lively",
+   "file": "motion/M-907.mp4",
+   "thumb": "thumbs/M-907.jpg",
+   "bytes": 1332953,
+   "lum": 0.01,
+   "dim": 0
+  },
+  {
+   "id": "M-908",
+   "name": "Bending light – teal and violet",
+   "tags": [
+    "abstract",
+    "modern",
+    "teal",
+    "purple"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-908.mp4",
+   "thumb": "thumbs/M-908.jpg",
+   "bytes": 630286,
+   "lum": 0.037,
+   "dim": 0
+  },
+  {
+   "id": "M-909",
+   "name": "Bending light – amber and crimson",
+   "tags": [
+    "abstract",
+    "warm",
+    "sunset"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-909.mp4",
+   "thumb": "thumbs/M-909.jpg",
+   "bytes": 587410,
+   "lum": 0.032,
+   "dim": 0
+  },
+  {
+   "id": "M-910",
+   "name": "Northern lights",
+   "tags": [
+    "night",
+    "aurora",
+    "green",
+    "purple"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-910.mp4",
+   "thumb": "thumbs/M-910.jpg",
+   "bytes": 528543,
+   "lum": 0.016,
+   "dim": 0
+  },
+  {
+   "id": "M-911",
+   "name": "Bokeh – warm",
+   "tags": [
+    "bokeh",
+    "warm",
+    "gold"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-911.mp4",
+   "thumb": "thumbs/M-911.jpg",
+   "bytes": 629063,
+   "lum": 0.013,
+   "dim": 0
+  },
+  {
+   "id": "M-912",
+   "name": "Bokeh – colourful (children and youth)",
+   "tags": [
+    "bokeh",
+    "children",
+    "youth",
+    "colourful"
+   ],
+   "set": null,
+   "use": [
+    "hymn"
+   ],
+   "speed": "lively",
+   "file": "motion/M-912.mp4",
+   "thumb": "thumbs/M-912.jpg",
+   "bytes": 1162121,
+   "lum": 0.021,
+   "dim": 0
+  },
+  {
+   "id": "M-913",
+   "name": "Starry night",
+   "tags": [
+    "night",
+    "stars",
+    "creation",
+    "blue"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-913.mp4",
+   "thumb": "thumbs/M-913.jpg",
+   "bytes": 609850,
+   "lum": 0.027,
+   "dim": 0
+  },
+  {
+   "id": "M-914",
+   "name": "Silk – deep blue",
+   "tags": [
+    "abstract",
+    "silk",
+    "blue"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-914.mp4",
+   "thumb": "thumbs/M-914.jpg",
+   "bytes": 511150,
+   "lum": 0.016,
+   "dim": 0
+  },
+  {
+   "id": "M-915",
+   "name": "Silk – sanctuary gold",
+   "tags": [
+    "abstract",
+    "silk",
+    "gold",
+    "sanctuary"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-915.mp4",
+   "thumb": "thumbs/M-915.jpg",
+   "bytes": 487333,
+   "lum": 0.028,
+   "dim": 0
+  },
+  {
+   "id": "M-916",
+   "name": "Light rays",
+   "tags": [
+    "light",
+    "second coming",
+    "gold"
+   ],
+   "set": null,
+   "use": [
+    "bible",
+    "hymn"
+   ],
+   "speed": "slow",
+   "file": "motion/M-916.mp4",
+   "thumb": "thumbs/M-916.jpg",
+   "bytes": 424856,
+   "lum": 0.024,
+   "dim": 0
+  }
+ ],
+ "banners": []
+}
