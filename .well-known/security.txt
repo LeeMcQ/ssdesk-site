@@ -1,0 +1,7 @@
+# Found a security problem in Sabbath Service Desk? Please tell us privately through the feedback page
+# (choose "Something is wrong" and start the message with "Security"), not in a public post.
+Contact: https://ssdesk.online/feedback.html
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en, af
+Canonical: https://ssdesk.online/.well-known/security.txt
+Policy: https://ssdesk.online/privacy.html
