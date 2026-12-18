@@ -1,0 +1,1324 @@
+{
+ "about": "First-start defaults for a new device (Sabbath Service Desk), made by tools/make_showcase_starter.py. Applied once, only when nothing has been customised yet. No pictures, passwords, room codes or personal data; the pictures and the moving background come with data/starter/starter-core.sdabackup.",
+ "settings": {
+  "app": {
+   "theme": "auto",
+   "railSide": "left",
+   "monitors": true,
+   "clickerKeys": true,
+   "planView": "basic",
+   "updates": "auto",
+   "listenSource": "auto",
+   "listenOk": true,
+   "listenAuto": true
+  },
+  "display": {
+   "font": "sans",
+   "fg": "#ffffff",
+   "bg": "#000000",
+   "accent": "#f2cf7a",
+   "shadow": true,
+   "align": "center",
+   "pad": 96,
+   "minFont": 58,
+   "maxFont": 150,
+   "fade": 250,
+   "transition": "fade",
+   "aspect": "auto",
+   "hymnSize": "large",
+   "bgDim": 0.45,
+   "logoText": "",
+   "clearShows": "background",
+   "weight": "bold",
+   "keepFull": true
+  },
+  "bible": {
+   "primary": "web",
+   "parallelLayout": "cols",
+   "perSlide": "auto",
+   "numbers": true,
+   "redLetter": false,
+   "italics": false,
+   "refPos": "bottom",
+   "continue": true,
+   "parallel": "afr53",
+   "look": {
+    "fg": "#ffffff",
+    "accent": "#f2cf7a",
+    "shadow": true,
+    "align": "center",
+    "pad": 96,
+    "minFont": 58,
+    "maxFont": 150,
+    "weight": "bold",
+    "font": "serif",
+    "on": true,
+    "bgOwn": false,
+    "bgPic": true,
+    "bgImg": "starter-img-bible",
+    "imgFit": "cover",
+    "bgDim": 0.35
+   }
+  },
+  "hymns": {
+   "book": "sda-online",
+   "shared": [],
+   "chorusRepeat": true,
+   "titleSlide": true,
+   "showNumber": true,
+   "maxLines": 0,
+   "caps": false,
+   "refPos": "bottom",
+   "musicIntro": true,
+   "musicFollow": true,
+   "musicInstrument": "organ",
+   "look": {
+    "font": "serif",
+    "weight": "bold",
+    "fg": "#ffffff",
+    "accent": "#f2cf7a",
+    "shadow": true,
+    "align": "center",
+    "pad": 96,
+    "minFont": 58,
+    "maxFont": 150,
+    "hymnSize": "large",
+    "bg": "#000000",
+    "on": true,
+    "bgOwn": false,
+    "bgVid": "starter-bgvid-hymns",
+    "bgDim": 0.3
+   }
+  },
+  "slides": {
+   "fit": "contain",
+   "autoSec": 8,
+   "quality": 0.9
+  },
+  "video": {
+   "volume": 1,
+   "autoNext": false,
+   "repeat": "off",
+   "fit": "contain"
+  },
+  "screen": {
+   "cursor": "never",
+   "audio": false
+  },
+  "stage": {
+   "layout": "full",
+   "featured": "speaker",
+   "warnSec": 120,
+   "clock24": true,
+   "showNext": true,
+   "showPlan": true,
+   "showNotes": true,
+   "showLive": true,
+   "textSize": 1,
+   "allowWinControl": true,
+   "autoPlanTimer": true,
+   "preview": true,
+   "monitor": true,
+   "monitorPreview": false,
+   "presets": []
+  },
+  "stream": {
+   "autoBible": true,
+   "autoHymns": true,
+   "hymnMode": "lines",
+   "autoOther": false,
+   "theme": "classic",
+   "pos": "left",
+   "size": 1,
+   "bug": false,
+   "fullBg": "stage",
+   "accent": "",
+   "lowerSec": 8,
+   "textColor": "",
+   "boxColor": "",
+   "boxOpacity": 0.86,
+   "bottom": 76,
+   "font": "sans",
+   "verseLabel": true,
+   "studioPreview": true,
+   "hdmiBg": "green"
+  },
+  "bannerMusic": {
+   "auto": true,
+   "fade": true,
+   "fadeSec": 3,
+   "volume": 0.7,
+   "shuffle": false,
+   "repeat": "all"
+  },
+  "lesson": {
+   "on": true
+  }
+ },
+ "kv": {
+  "banners": [
+   {
+    "id": "b-st-welcome",
+    "name": "Welcome",
+    "tpl": "welcome",
+    "f": {
+     "kicker": "{church}",
+     "title": "Welcome",
+     "text": "Happy Sabbath!",
+     "foot": ""
+    },
+    "x": {
+     "logo": true,
+     "date": true
+    },
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Welcome",
+      "text": "Happy Sabbath!",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Welkom",
+      "text": "Geseënde Sabbat!",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-sabbath",
+    "name": "Happy Sabbath",
+    "tpl": "sunset",
+    "f": {
+     "kicker": "{church}",
+     "title": "Happy Sabbath",
+     "text": "“Remember the sabbath day, to keep it holy.” Exodus 20:8",
+     "foot": ""
+    },
+    "x": {
+     "sunset": true
+    },
+    "s": {
+     "pal": "sunset",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Happy Sabbath",
+      "text": "“Remember the sabbath day, to keep it holy.” Exodus 20:8",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Geseënde Sabbat",
+      "text": "“Gedenk die sabbatdag, dat jy dit heilig.” Exodus 20:8",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-visitors",
+    "name": "Welcome visitors",
+    "tpl": "visitors",
+    "f": {
+     "kicker": "A warm welcome to our visitors",
+     "title": "We are glad you are here",
+     "text": "Please stay for fellowship after the service.",
+     "foot": "{church}"
+    },
+    "x": {
+     "logo": true
+    },
+    "s": {
+     "pal": "forest",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "kicker": "A warm welcome to our visitors",
+      "title": "We are glad you are here",
+      "text": "Please stay for fellowship after the service.",
+      "foot": "{church}"
+     },
+     "af": {
+      "kicker": "'n Hartlike welkom aan ons besoekers",
+      "title": "Ons is bly u is hier",
+      "text": "Bly asseblief vir samesyn ná die diens.",
+      "foot": "{church}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-phones",
+    "name": "Silence your phone",
+    "tpl": "title",
+    "f": {
+     "title": "Please silence your phone"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 70
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "title": "Please silence your phone"
+     },
+     "af": {
+      "title": "Skakel asseblief u selfoon stil"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-announce",
+    "name": "Announcements",
+    "tpl": "announce",
+    "f": {
+     "kicker": "{church}",
+     "title": "Announcements",
+     "text": "",
+     "foot": "{date}"
+    },
+    "x": {},
+    "s": {
+     "pal": "slate",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 80
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Announcements",
+      "text": "",
+      "foot": "{date}"
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Aankondigings",
+      "text": "",
+      "foot": "{date}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-countdown",
+    "name": "Countdown",
+    "tpl": "countdown",
+    "f": {
+     "kicker": "Our service starts in",
+     "at": "",
+     "done": "Welcome",
+     "text": "Please take your seats and silence your phones.",
+     "foot": "{church}"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "kicker": "Our service starts in",
+      "at": "",
+      "done": "Welcome",
+      "text": "Please take your seats and silence your phones.",
+      "foot": "{church}"
+     },
+     "af": {
+      "kicker": "Ons diens begin oor",
+      "at": "",
+      "done": "Welkom",
+      "text": "Neem asseblief u sitplek in en skakel u selfoon stil.",
+      "foot": "{church}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-verse",
+    "name": "Verse: Exodus 20:8",
+    "tpl": "verse",
+    "f": {
+     "ref": "Exodus 20:8",
+     "title": "Remember the sabbath day, to keep it holy.",
+     "refLabel": "Exodus 20:8 (KJV)"
+    },
+    "x": {},
+    "s": {
+     "pal": "parchment",
+     "deco": "glow",
+     "pos": "center",
+     "font": "serif",
+     "img": null,
+     "dim": null,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-sabbath",
+    "i18n": {
+     "en": {
+      "ref": "Exodus 20:8",
+      "title": "Remember the sabbath day, to keep it holy.",
+      "refLabel": "Exodus 20:8 (KJV)"
+     },
+     "af": {
+      "ref": "Exodus 20:8",
+      "title": "Gedenk die sabbatdag, dat jy dit heilig.",
+      "refLabel": "Exodus 20:8 (AOV)"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-song",
+    "name": "Song Service",
+    "tpl": "title",
+    "f": {
+     "title": "Song Service"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 80
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ss",
+    "i18n": {
+     "en": {
+      "title": "Song Service"
+     },
+     "af": {
+      "title": "Sangdiens"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-ss",
+    "name": "Sabbath School",
+    "tpl": "blank",
+    "f": {
+     "kicker": "{church}",
+     "title": "Sabbath School",
+     "text": "",
+     "foot": "{date}"
+    },
+    "x": {},
+    "s": {
+     "pal": "forest",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textBold": true
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ss",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Sabbath School",
+      "text": "",
+      "foot": "{date}"
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Sabbatskool",
+      "text": "",
+      "foot": "{date}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-mission",
+    "name": "Mission Story",
+    "tpl": "announce",
+    "f": {
+     "kicker": "Mission Spotlight",
+     "title": "Mission Story",
+     "text": "",
+     "foot": ""
+    },
+    "x": {},
+    "s": {
+     "pal": "slate",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 85
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ss",
+    "i18n": {
+     "en": {
+      "kicker": "Mission Spotlight",
+      "title": "Mission Story",
+      "text": "",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "Sendingkollig",
+      "title": "Sendingverhaal",
+      "text": "",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-children",
+    "name": "Children's Story",
+    "tpl": "title",
+    "f": {
+     "title": "Children's Story"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 80
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ss",
+    "i18n": {
+     "en": {
+      "title": "Children's Story"
+     },
+     "af": {
+      "title": "Kinderstorie"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-divine",
+    "name": "Divine Service",
+    "tpl": "blank",
+    "f": {
+     "kicker": "{church}",
+     "title": "Divine Service",
+     "text": "",
+     "foot": "{date}"
+    },
+    "x": {},
+    "s": {
+     "pal": "earth",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textBold": true
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Divine Service",
+      "text": "",
+      "foot": "{date}"
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Erediens",
+      "text": "",
+      "foot": "{date}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-prayer",
+    "name": "Prayer",
+    "tpl": "prayer",
+    "f": {
+     "kicker": "",
+     "title": "Let us pray",
+     "text": "",
+     "foot": ""
+    },
+    "x": {},
+    "s": {
+     "pal": "plum",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "kicker": "",
+      "title": "Let us pray",
+      "text": "",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "",
+      "title": "Kom ons bid",
+      "text": "",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-scripture",
+    "name": "Scripture Reading",
+    "tpl": "title",
+    "f": {
+     "title": "Scripture Reading"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "serif",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 80
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "title": "Scripture Reading"
+     },
+     "af": {
+      "title": "Skriflesing"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-offering",
+    "name": "Tithes & Offerings",
+    "tpl": "offering",
+    "f": {
+     "kicker": "{church}",
+     "title": "Tithes & Offerings",
+     "text": "“God loveth a cheerful giver.” 2 Corinthians 9:7",
+     "foot": ""
+    },
+    "x": {
+     "qr": true
+    },
+    "s": {
+     "pal": "earth",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Tithes & Offerings",
+      "text": "“God loveth a cheerful giver.” 2 Corinthians 9:7",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Tiendes & Offergawes",
+      "text": "“God het 'n blymoedige gewer lief.” 2 Korintiërs 9:7",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-special",
+    "name": "Special Music",
+    "tpl": "title",
+    "f": {
+     "title": "Special Music"
+    },
+    "x": {},
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100,
+     "textSize": 80
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "title": "Special Music"
+     },
+     "af": {
+      "title": "Spesiale Musiek"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-sermon",
+    "name": "Sermon",
+    "tpl": "sermon",
+    "f": {
+     "kicker": "Today's message",
+     "title": "The Word of God",
+     "text": "",
+     "foot": "{church}"
+    },
+    "x": {
+     "logo": true
+    },
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "kicker": "Today's message",
+      "title": "The Word of God",
+      "text": "",
+      "foot": "{church}"
+     },
+     "af": {
+      "kicker": "Vandag se boodskap",
+      "title": "Die Woord van God",
+      "text": "",
+      "foot": "{church}"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-thanks",
+    "name": "Thank you",
+    "tpl": "thanks",
+    "f": {
+     "title": "Thank you for worshipping with us",
+     "text": "Go in peace",
+     "foot": "See you next Sabbath"
+    },
+    "x": {
+     "logo": true
+    },
+    "s": {
+     "pal": "navy",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-ds",
+    "i18n": {
+     "en": {
+      "title": "Thank you for worshipping with us",
+      "text": "Go in peace",
+      "foot": "See you next Sabbath"
+     },
+     "af": {
+      "title": "Dankie dat u saam met ons aanbid het",
+      "text": "Gaan in vrede",
+      "foot": "Sien u volgende Sabbat"
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-communion",
+    "name": "The Lord's Supper",
+    "tpl": "blank",
+    "f": {
+     "kicker": "{church}",
+     "title": "The Lord's Supper",
+     "text": "“This do in remembrance of me.” Luke 22:19",
+     "foot": ""
+    },
+    "x": {},
+    "s": {
+     "pal": "plum",
+     "deco": "none",
+     "pos": "center",
+     "font": "serif",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-special",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "The Lord's Supper",
+      "text": "“This do in remembrance of me.” Luke 22:19",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Die Heilige Nagmaal",
+      "text": "“Doen dit tot my gedagtenis.” Lukas 22:19",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   },
+   {
+    "id": "b-st-vespers",
+    "name": "Vespers",
+    "tpl": "sunset",
+    "f": {
+     "kicker": "{church}",
+     "title": "Welcoming the Sabbath",
+     "text": "Vespers",
+     "foot": ""
+    },
+    "x": {
+     "sunset": true
+    },
+    "s": {
+     "pal": "sunset",
+     "deco": "none",
+     "pos": "center",
+     "font": "advent",
+     "img": null,
+     "dim": 0.35,
+     "imgFit": "cover",
+     "imgPos": "center",
+     "imgZoom": 100
+    },
+    "els": [],
+    "pages": [],
+    "group": "g-st-special",
+    "i18n": {
+     "en": {
+      "kicker": "{church}",
+      "title": "Welcoming the Sabbath",
+      "text": "Vespers",
+      "foot": ""
+     },
+     "af": {
+      "kicker": "{church}",
+      "title": "Sabbatopening",
+      "text": "Vespers",
+      "foot": ""
+     }
+    },
+    "created": 1796342400000,
+    "updated": 1796342400000
+   }
+  ],
+  "banner-groups": [
+   {
+    "id": "g-st-sabbath",
+    "name": "Every Sabbath"
+   },
+   {
+    "id": "g-st-ss",
+    "name": "Sabbath School"
+   },
+   {
+    "id": "g-st-ds",
+    "name": "Divine Service"
+   },
+   {
+    "id": "g-st-special",
+    "name": "Special services"
+   }
+  ],
+  "banner-loop": {
+   "items": [
+    {
+     "t": "banner",
+     "id": "b-st-welcome"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-sabbath"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-visitors"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-verse"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-announce"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-phones"
+    }
+   ],
+   "secs": 8,
+   "count": true,
+   "at": "",
+   "end": ""
+  },
+  "banner-announce": {
+   "items": [
+    {
+     "t": "banner",
+     "id": "b-st-announce"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-visitors"
+    },
+    {
+     "t": "banner",
+     "id": "b-st-offering"
+    }
+   ],
+   "secs": 10,
+   "count": true,
+   "at": "",
+   "end": ""
+  },
+  "plan-templates": {
+   "list": [
+    {
+     "id": "st-tpl-ds",
+     "name": "Divine Service",
+     "updated": 1796342400000,
+     "items": [
+      {
+       "tab": "ai",
+       "loop": true,
+       "label": "Preservice",
+       "id": "st-tpl-ds-01",
+       "done": false
+      },
+      {
+       "part": "Welcome & announcements",
+       "tab": "ai",
+       "banner": "b-st-welcome",
+       "label": "Banner: Welcome",
+       "heading": false,
+       "id": "st-tpl-ds-02",
+       "done": false
+      },
+      {
+       "part": "Call to worship",
+       "tab": "bible",
+       "ref": "Psalm 95:1–6",
+       "label": "Psalm 95:1–6",
+       "heading": false,
+       "id": "st-tpl-ds-03",
+       "done": false
+      },
+      {
+       "part": "Opening hymn",
+       "tab": "hymns",
+       "n": 4,
+       "book": "sda-online",
+       "label": "Hymn 4 — Praise My Soul The King Of Heaven",
+       "heading": false,
+       "id": "st-tpl-ds-04",
+       "done": false
+      },
+      {
+       "part": "Invocation",
+       "tab": "ai",
+       "banner": "b-st-prayer",
+       "label": "Banner: Prayer",
+       "heading": false,
+       "id": "st-tpl-ds-05",
+       "done": false
+      },
+      {
+       "part": "Fourth commandment",
+       "tab": "bible",
+       "ref": "Exodus 20:8–11",
+       "label": "Exodus 20:8–11",
+       "heading": false,
+       "id": "st-tpl-ds-06",
+       "done": false
+      },
+      {
+       "part": "Hymn of praise",
+       "tab": "hymns",
+       "n": 381,
+       "book": "sda-online",
+       "label": "Hymn 381 — Holy Sabbath Day Of Rest",
+       "heading": false,
+       "id": "st-tpl-ds-07",
+       "done": false
+      },
+      {
+       "part": "Tithes & offerings",
+       "tab": "ai",
+       "banner": "b-st-offering",
+       "label": "Banner: Tithes & Offerings",
+       "heading": false,
+       "id": "st-tpl-ds-08",
+       "done": false
+      },
+      {
+       "part": "Children's story",
+       "tab": "web",
+       "url": "https://www.youtube.com/watch?v=cg6W76q6a2E",
+       "label": "Children's story (YouTube)",
+       "heading": false,
+       "id": "st-tpl-ds-09",
+       "done": false
+      },
+      {
+       "part": "Scripture reading",
+       "tab": "ai",
+       "banner": "b-st-scripture",
+       "label": "Banner: Scripture Reading",
+       "heading": false,
+       "id": "st-tpl-ds-10",
+       "done": false
+      },
+      {
+       "part": "Scripture reading",
+       "tab": "bible",
+       "ref": "John 3:16–17",
+       "label": "John 3:16–17",
+       "heading": false,
+       "id": "st-tpl-ds-11",
+       "done": false
+      },
+      {
+       "part": "Special music",
+       "tab": "ai",
+       "banner": "b-st-special",
+       "label": "Banner: Special Music",
+       "heading": false,
+       "id": "st-tpl-ds-12",
+       "done": false
+      },
+      {
+       "part": "Hymn of consecration",
+       "tab": "hymns",
+       "n": 86,
+       "book": "sda-online",
+       "label": "Hymn 86 — How Great Thou Art",
+       "heading": false,
+       "id": "st-tpl-ds-13",
+       "done": false
+      },
+      {
+       "part": "Pastoral prayer",
+       "tab": "ai",
+       "banner": "b-st-prayer",
+       "label": "Banner: Prayer",
+       "heading": false,
+       "id": "st-tpl-ds-14",
+       "done": false
+      },
+      {
+       "part": "Sermon",
+       "tab": "slides",
+       "deck": "mw3g1nwvq5fm7",
+       "label": "Sample sermon slides",
+       "heading": false,
+       "id": "st-tpl-ds-15",
+       "done": false
+      },
+      {
+       "part": "Closing hymn",
+       "tab": "hymns",
+       "n": 201,
+       "book": "sda-online",
+       "label": "Hymn 201 — Christ Is Coming",
+       "heading": false,
+       "id": "st-tpl-ds-16",
+       "done": false
+      },
+      {
+       "part": "Benediction",
+       "tab": "ai",
+       "banner": "b-st-thanks",
+       "label": "Banner: Thank you",
+       "heading": false,
+       "id": "st-tpl-ds-17",
+       "done": false
+      }
+     ]
+    },
+    {
+     "id": "st-tpl-ss",
+     "name": "Sabbath School",
+     "updated": 1796342400000,
+     "items": [
+      {
+       "tab": "ai",
+       "loop": true,
+       "label": "Preservice",
+       "id": "st-tpl-ss-01",
+       "done": false
+      },
+      {
+       "part": "Song service",
+       "tab": "ai",
+       "banner": "b-st-song",
+       "label": "Banner: Song Service",
+       "heading": false,
+       "id": "st-tpl-ss-02",
+       "done": false
+      },
+      {
+       "part": "Sabbath School",
+       "tab": "ai",
+       "banner": "b-st-ss",
+       "label": "Banner: Sabbath School",
+       "heading": false,
+       "id": "st-tpl-ss-03",
+       "done": false
+      },
+      {
+       "part": "Opening hymn",
+       "tab": "hymns",
+       "n": 100,
+       "book": "sda-online",
+       "label": "Hymn 100 — Great Is Thy Faithfulness",
+       "heading": false,
+       "id": "st-tpl-ss-04",
+       "done": false
+      },
+      {
+       "part": "Opening prayer",
+       "tab": "ai",
+       "banner": "b-st-prayer",
+       "label": "Banner: Prayer",
+       "heading": false,
+       "id": "st-tpl-ss-05",
+       "done": false
+      },
+      {
+       "part": "Mission story",
+       "tab": "ai",
+       "banner": "b-st-mission",
+       "label": "Banner: Mission Story",
+       "heading": false,
+       "id": "st-tpl-ss-06",
+       "done": false
+      },
+      {
+       "part": "Mission story",
+       "tab": "web",
+       "url": "https://youtu.be/K5PftYikLi4",
+       "label": "Mission story (YouTube)",
+       "heading": false,
+       "id": "st-tpl-ss-07",
+       "done": false
+      },
+      {
+       "part": "Lesson study",
+       "tab": "ai",
+       "banner": "b-st-ss",
+       "label": "Banner: Sabbath School",
+       "heading": false,
+       "id": "st-tpl-ss-08",
+       "done": false
+      },
+      {
+       "part": "Closing hymn",
+       "tab": "hymns",
+       "n": 65,
+       "book": "sda-online",
+       "label": "Hymn 65 — God Be With You",
+       "heading": false,
+       "id": "st-tpl-ss-09",
+       "done": false
+      },
+      {
+       "part": "Closing prayer",
+       "tab": "ai",
+       "banner": "b-st-prayer",
+       "label": "Banner: Prayer",
+       "heading": false,
+       "id": "st-tpl-ss-10",
+       "done": false
+      }
+     ]
+    }
+   ],
+   "def": "c:st-tpl-ds"
+  }
+ },
+ "downloads": [
+  {
+   "kind": "bible",
+   "src": "gb",
+   "abbr": "aov"
+  },
+  {
+   "kind": "bible",
+   "src": "bc",
+   "abbr": "XHO"
+  }
+ ]
+}
