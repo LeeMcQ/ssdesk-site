@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161c28">
+<title>Third-party notices – Sabbath Service Desk</title>
+<meta name="description" content="Open-source code and sounds that Sabbath Service Desk includes, with their licences.">
+<link rel="canonical" href="https://ssdesk.online/notices.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sabbath Service Desk">
+<meta property="og:title" content="Third-party notices – Sabbath Service Desk">
+<meta property="og:description" content="Open-source code and sounds that Sabbath Service Desk includes, with their licences.">
+<meta property="og:url" content="https://ssdesk.online/notices.html">
+<meta property="og:image" content="https://ssdesk.online/share/og-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open-source code and sounds included in Sabbath Service Desk, with their licences">
+<meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Third-party notices – Sabbath Service Desk">
+<meta name="twitter:description" content="Open-source code and sounds that Sabbath Service Desk includes, with their licences.">
+<meta name="twitter:image" content="https://ssdesk.online/share/og-1200x630.png">
+<meta name="twitter:image:alt" content="Open-source code and sounds included in Sabbath Service Desk, with their licences">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: light dark; --bg:#fbfaf7; --fg:#1d2330; --muted:#5a6475; --line:#d9d6cc; --accent:#1f4068; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161c28; --fg:#e9e4d8; --muted:#a3acbd; --line:#36435c; --accent:#f2cf7a; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.9rem; line-height:1.2; margin: .4em 0 .2em; } h2 { font-size: 1.25rem; margin: 1.8em 0 .4em; padding-top:.6em; border-top:1px solid var(--line); }
+  a { color: var(--accent); } .muted { color: var(--muted); } nav a { margin-right: 1rem; }
+  table { border-collapse: collapse; width:100%; font-size:.95rem; } th, td { text-align:left; vertical-align: top; padding:.5em .6em; border-bottom:1px solid var(--line); overflow-wrap: anywhere; }
+  @media (max-width: 480px) { table { font-size: .85rem; } th, td { padding: .45em .35em; } }
+  th { color: var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← Back to the app</a></nav>
+<h1>Third-party notices</h1>
+<p class="muted">Sabbath Service Desk includes the work of others listed here. Each keeps its own owner and licence; the licence texts open from the links. Only Google’s Cast code is loaded from another website (www.gstatic.com).</p>
+<h2>Program code</h2>
+<table>
+<tr><th>Files</th><th>Project</th><th>Version</th><th>Licence</th><th>Source</th></tr>
+<tr><td>vendor/qrcode.min.js</td><td>qrcode-generator (Kazuhiko Arase)</td><td>not recorded</td><td><a href="vendor/qrcode.LICENSE">MIT</a></td><td>https://github.com/kazuhikoarase/qrcode-generator</td></tr>
+<tr><td>vendor/muxer/mp4-muxer.js</td><td>mp4-muxer (Vanilagy): MP4 files for the slide show video</td><td>5.2.2</td><td><a href="vendor/muxer/mp4-muxer.LICENSE">MIT</a></td><td>https://github.com/Vanilagy/mp4-muxer</td></tr>
+<tr><td>vendor/muxer/webm-muxer.js</td><td>webm-muxer (Vanilagy): WebM files for the slide show video</td><td>5.1.4</td><td><a href="vendor/muxer/webm-muxer.LICENSE">MIT</a></td><td>https://github.com/Vanilagy/webm-muxer</td></tr>
+<tr><td>vendor/fflate-unzip.min.js</td><td>fflate, unzip functions only</td><td>0.8.3</td><td><a href="vendor/fflate.LICENSE">MIT</a></td><td>https://github.com/101arrowz/fflate</td></tr>
+<tr><td>vendor/hls/</td><td>hls.js (light build)</td><td>1.5.20</td><td><a href="vendor/hls/LICENSE">Apache-2.0</a></td><td>https://github.com/video-dev/hls.js</td></tr>
+<tr><td>vendor/pdfjs/</td><td>pdf.js, rewritten by esbuild for older browsers (25 Dec 2026), otherwise unchanged</td><td>4.10.38</td><td><a href="vendor/pdfjs/LICENSE">Apache-2.0</a></td><td>https://github.com/mozilla/pdf.js</td></tr>
+<tr><td>vendor/spessasynth/</td><td>SpessaSynth (library and processor)</td><td>not recorded</td><td><a href="vendor/spessasynth/LICENSE">Apache-2.0</a></td><td>https://github.com/spessasus/SpessaSynth</td></tr>
+<tr><td>vendor/fluidsynth/</td><td>FluidSynth (Peter Hanappe and others), compiled to WebAssembly unmodified; optional hymn music engine</td><td>2.6.2</td><td><a href="vendor/fluidsynth/LICENSE-FluidSynth-LGPL-2.1">LGPL-2.1 or later</a>, <a href="vendor/fluidsynth/NOTICE.txt">notice</a> (source and build script: vendor/fluidsynth/src/)</td><td>https://github.com/FluidSynth/fluidsynth</td></tr>
+<tr><td>vendor/trystero/</td><td>Trystero (Nostr strategy) with noble-secp256k1, with two local patches (<a href="vendor/trystero/PATCHES.txt">list</a>)</td><td>0.26.0</td><td><a href="vendor/trystero/LICENSE">MIT</a>, <a href="vendor/trystero/LICENSE-noble-secp256k1">MIT</a></td><td>https://github.com/dmotz/trystero</td></tr>
+<tr><td>vendor/libheif/</td><td>libheif with libde265 (libheif-js build, unmodified): reads iPhone HEIC photos. You may replace this file with your own build</td><td>1.23.5</td><td><a href="vendor/libheif/LICENSE">LGPL-3.0</a> with <a href="vendor/libheif/LICENSE-GPL-3.0">GPL-3.0</a></td><td>https://github.com/catdad-experiments/libheif-js and https://github.com/strukturag/libheif</td></tr>
+<tr><td>vendor/osmd/</td><td>OpenSheetMusicDisplay, with VexFlow and JSZip: shows a hymn’s score</td><td>3.0.0</td><td><a href="vendor/osmd/LICENSE">BSD-3-Clause</a>; <a href="vendor/osmd/opensheetmusicdisplay.min.js.LICENSE.txt">MIT parts</a></td><td>https://github.com/opensheetmusicdisplay/opensheetmusicdisplay</td></tr>
+<tr><td>vendor/leaflet/</td><td>Leaflet: the map on the statistics page</td><td>1.9.4</td><td><a href="vendor/leaflet/LICENSE">BSD-2-Clause</a></td><td>https://leafletjs.com</td></tr>
+<tr><td>vendor/rnnoise/</td><td>RNNoise (Xiph.Org and Mozilla; WebAssembly build by Jitsi): noise removal</td><td>0.2.1</td><td><a href="vendor/rnnoise/COPYING.txt">BSD-3-Clause</a>, <a href="vendor/rnnoise/LICENSE-jitsi-build.txt">build</a></td><td>https://github.com/jitsi/rnnoise-wasm</td></tr>
+<tr><td>vendor/sqljs/</td><td>sql.js with SQLite, with two small local patches: reads Bible files of other programs</td><td>1.17.0</td><td><a href="vendor/sqljs/LICENSE">MIT</a>; SQLite is in the public domain</td><td>https://github.com/sql-js/sql.js</td></tr>
+<tr><td>vendor/utif/</td><td>UTIF.js: reads TIFF pictures</td><td>3.1.0</td><td><a href="vendor/utif/LICENSE">MIT</a></td><td>https://github.com/photopea/UTIF.js</td></tr>
+</table>
+<h2>Sounds</h2>
+<ul>
+<li>GeneralUser GS 2.0.3 SoundFont by S. Christian Collins: <a href="data/music/GeneralUser-GS-LICENSE.txt">licence</a>.</li>
+<li>Fluid R3 GM SoundFont by Frank Wen (optional engine): <a href="data/music/FluidR3_GM-LICENSE.txt">MIT</a>.</li>
+<li>Piano: Salamander Grand Piano V3, recorded by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened and compressed.</li>
+<li>Pipe organ: the GrandOrgue demo organ, recordings by Lars Palo, © 2006 Milan Digital Audio LLC and 2009–2015 GrandOrgue contributors, <a href="https://creativecommons.org/licenses/by-sa/2.5/se/">CC BY-SA 2.5</a>, retuned and shortened. The sound files hq.sf3 and studio.sf3, which contain it, are therefore shared under CC BY-SA 2.5 as a whole. <a href="data/music/HQ-SOUNDS-LICENSE.txt">Details</a>.</li>
+</ul>
+<h2>Fonts (SIL Open Font Licence 1.1)</h2>
+<ul>
+<li>Atkinson Hyperlegible Next: <a href="fonts/OFL-atkinson.txt">licence</a>. Source Serif 4 (Adobe): <a href="fonts/OFL-source-serif.txt">licence</a>. Advent Sans: <a href="fonts/OFL-advent-sans.txt">licence</a>.</li>
+<li>Carlito: <a href="fonts/OFL-carlito.txt">licence</a>. Liberation Sans: <a href="fonts/OFL-liberation-sans.txt">licence</a>. Both are cut down to the letters the app needs.</li>
+</ul>
+<h2>Bibles</h2>
+<ul>
+<li>King James Version: public domain, except in the United Kingdom, where the Crown holds rights.</li>
+<li>World English Bible: public domain. “World English Bible” is a trademark of eBible.org.</li>
+<li>Afrikaanse Bybel 1933/53: the Bible Society of South Africa states that it holds the copyright.</li>
+</ul>
+<h2>Hymns and tunes</h2>
+<p>The words and tunes of the hymnbooks, the choruses and the hymnbooks you can download belong to their authors, translators and publishers. The SDA Hymnal (1985) is a publication of Review and Herald Publishing and the General Conference of Seventh-day Adventists, and many of its songs belong to other publishers. Many older hymns are in the public domain. That a song is in the app gives no licence to copy, project, record or stream it: your church needs its own (for example from CCLI).</p>
+<p>Is something of yours used wrongly? Please tell us on the <a href="feedback.html">Feedback page</a>.</p>
+<h2>Maps, times and trademarks</h2>
+<p>Map data © OpenStreetMap contributors. “Seventh-day Adventist” and “Adventist” are registered trademarks of the General Conference of Seventh-day Adventists. This app is independent and not an official Church product.</p>
+</main>
+</body>
+</html>
