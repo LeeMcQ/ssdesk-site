@@ -1,0 +1,1 @@
+import{emitter as i}from"./util.js";export const camActive=i({ids:[],away:[]});export function setOff(e){const t=e.slice().sort();t.join()!==camActive.away.join()&&(camActive.away=t,camActive.emit("change",camActive.ids))}export function setActive(e){const t=[...new Set(e.filter(Boolean))];t.join()!==camActive.ids.join()&&(camActive.ids=t,camActive.emit("change",t))}
