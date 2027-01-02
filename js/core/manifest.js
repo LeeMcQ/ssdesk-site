@@ -1,0 +1,1 @@
+let s=null;export const manifest=()=>s||(s=fetch("asset-manifest.json",{cache:"no-store"}).then(t=>{if(!t.ok)throw new Error("asset-manifest.json "+t.status);return t.json()}).catch(t=>{throw s=null,t}));

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: ws: wss:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<title>Multiview controller · Sabbath Service Desk</title>
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="css/stage.css">
+<style>
+/* Multiview for a tablet: the presentation runs on the church PC; this page watches it and controls it. */
+:root { color-scheme: dark; --bg:#0b0f17; --panel:#151c29; --raised:#222c3f; --line:#33405a; --text:#f1ede3; --muted:#a9b3c4; --live:#e5484d; --next:#46a758; --plan:#d6a94a; --focus:#8db4ff; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--text); font:600 16px/1.3 "Hyperlegible", system-ui, sans-serif; -webkit-tap-highlight-color:transparent; overscroll-behavior:none; }
+button, input { font:inherit; color:inherit; }
+button { min-height:48px; min-width:48px; padding:0 14px; border:1px solid var(--line); border-radius:12px; background:var(--raised); touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+button:active { filter:brightness(1.35); }
+button:focus-visible, input:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+button:disabled { opacity:.45; }
+[hidden] { display:none !important; }
+#app { height:100dvh; display:grid; gap:8px; padding:8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(230px,22vw); grid-template-rows:auto minmax(0,1fr) auto auto auto; grid-template-areas:"top top top" "next live plan" "cams cams plan" "scn scn plan" "ctl ctl ctl"; }
+header { grid-area:top; display:flex; align-items:center; gap:8px; }
+#conn { display:flex; align-items:center; gap:8px; min-width:0; flex:0 1 auto; }
+#conn i { width:12px; height:12px; border-radius:50%; background:#f0a92e; flex:none; }
+#conn.on i { background:var(--next); } #conn.off i { background:var(--live); }
+#conn span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#find { flex:1 1 200px; display:flex; gap:8px; min-width:0; }
+#q { flex:1; min-width:0; height:48px; padding:0 14px; border-radius:12px; border:1px solid var(--line); background:var(--panel); }
+#q::placeholder { color:var(--muted); }
+#clock { font-size:22px; font-variant-numeric:tabular-nums; }
+.pill { padding:6px 12px; border-radius:99px; background:var(--panel); border:1px solid var(--line); white-space:nowrap; }
+.pill.rec { border-color:var(--live); color:#ff9da0; }
+.box { background:var(--panel); border:2px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; min-height:0; min-width:0; }
+.box.next { grid-area:next; border-color:var(--next); } .box.live { grid-area:live; border-color:var(--live); }
+.lab { display:flex; align-items:center; gap:8px; padding:7px 10px; min-width:0; }
+.lab b { flex:none; font-size:13px; letter-spacing:.06em; padding:3px 8px; border-radius:6px; background:var(--next); color:#06140a; }
+.live .lab b { background:var(--live); color:#fff; }
+.lab span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lab em { margin-left:auto; flex:none; font-style:normal; color:var(--muted); font-size:14px; }
+.scr { flex:1; min-height:0; position:relative; display:flex; align-items:center; justify-content:center; background:#000; container-type:size; }
+.pic { position:relative; overflow:hidden; background:#000; width:min(100cqw, 100cqh * var(--ar, 1.7778)); aspect-ratio:var(--ar, 1.7778); }
+.pic .stage { position:absolute; left:0; top:0; }
+.empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px; color:var(--muted); }
+#cams { grid-area:cams; display:flex; gap:8px; height:clamp(96px, 20vh, 190px); overflow-x:auto; }
+.cam { position:relative; height:100%; aspect-ratio:16/9; flex:none; padding:0; overflow:hidden; background:#000; border-radius:12px; }
+.cam img { width:100%; height:100%; object-fit:contain; display:block; }
+.cam span { position:absolute; left:6px; bottom:6px; max-width:calc(100% - 12px); padding:3px 8px; border-radius:7px; background:rgba(0,0,0,.72); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cam.big { position:fixed; inset:0; z-index:30; width:100vw; height:100dvh; border-radius:0; border:0; aspect-ratio:auto; }
+.nocam { align-self:center; color:var(--muted); padding:0 8px; font-weight:500; }
+#scenes { grid-area:scn; display:flex; gap:6px; overflow-x:auto; min-width:0; }
+#scenes button { flex:1 0 auto; height:50px; padding:0 14px; }
+#scenes button.on { background:var(--live); border-color:var(--live); color:#fff; }
+#tabs { display:flex; gap:6px; padding:6px 6px 0; } #tabs button { flex:1; } #tabs button.on { border-color:var(--plan); color:var(--plan); }
+#plan { grid-area:plan; }
+#plan h2 { margin:0; padding:10px 12px 6px; font-size:16px; }
+#list { flex:1; overflow-y:auto; padding:0 6px 6px; display:flex; flex-direction:column; gap:5px; overscroll-behavior:contain; }
+.pt { width:100%; min-height:52px; text-align:left; padding:6px 10px; background:transparent; }
+.pt small { display:block; color:var(--muted); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pt.now { background:rgba(229,72,77,.22); border-color:var(--live); } .pt.next { border-color:var(--next); } .pt.done { opacity:.6; }
+.hd { padding:8px 10px 2px; color:var(--plan); font-size:14px; }
+#ctl { grid-area:ctl; display:flex; gap:8px; }
+#ctl button { flex:1 1 0; height:64px; padding:0 6px; font-size:17px; }
+#ctl .go { flex:1.7 1 0; background:var(--next); border-color:var(--next); color:#06140a; font-size:19px; }
+#ctl .step { flex:1.3 1 0; }
+#ctl .on { background:var(--live); border-color:var(--live); color:#fff; }
+#toast { position:fixed; left:50%; bottom:92px; transform:translateX(-50%); z-index:40; max-width:min(90vw,640px); padding:12px 18px; border-radius:12px; background:#f1ede3; color:#10151f; }
+#toast.bad { background:#ffd9d9; color:#4b0a0c; }
+#pin { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; background:rgba(5,8,14,.86); padding:16px; }
+#pin form { width:min(420px,100%); padding:22px; border-radius:16px; background:var(--panel); border:1px solid var(--line); display:grid; gap:12px; }
+#pin h2, #pin p { margin:0; } #pin p { font-weight:500; color:var(--muted); }
+#pin input { height:56px; font-size:24px; text-align:center; letter-spacing:.2em; border-radius:12px; border:1px solid var(--line); background:var(--bg); width:100%; }
+#pin .err { color:#ff9da0; min-height:1.3em; }
+@media (orientation:portrait) {
+  #app { grid-template-columns:1fr 1fr; grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto auto minmax(0,1.1fr) auto; grid-template-areas:"top top" "live live" "next next" "cams cams" "scn scn" "plan plan" "ctl ctl"; }
+  #scenes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); } #scenes button { height:46px; padding:0 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  header { flex-wrap:wrap; } #find { order:5; flex-basis:100%; } #cams { height:110px; }
+  #ctl { flex-wrap:wrap; } #ctl button, #ctl .go, #ctl .step { flex:1 1 22%; height:56px; }
+}
+@media (max-width:900px) and (orientation:landscape) { #cams { display:none; } #ctl button { height:52px; font-size:15px; } #clock, .pill { display:none; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div id="conn" role="status"><i></i><span>Connecting to the PC…</span></div>
+    <form id="find"><input id="q" enterkeyhint="search" autocomplete="off" aria-label="Find a verse or hymn" placeholder="John 3:16, hymn 73…"><button type="submit">To Next</button></form>
+    <span class="pill" id="stream" hidden></span>
+    <span id="clock"></span>
+    <button type="button" id="full" aria-label="Full screen">⛶</button>
+  </header>
+  <section class="box next"><div class="lab"><b>NEXT</b><span id="nT"></span><em id="nP"></em></div><div class="scr"><div class="pic" id="nPic"></div><div class="empty" id="nE">Nothing picked yet</div></div></section>
+  <section class="box live"><div class="lab"><b>LIVE</b><span id="lT"></span><em id="lP"></em></div><div class="scr"><div class="pic" id="lPic"></div><div class="empty" id="lE">Nothing on screen</div></div></section>
+  <div id="cams"></div>
+  <div id="scenes" aria-label="Stream view" hidden></div>
+  <section class="box" id="plan"><div id="tabs" hidden><button type="button" id="tPlan" class="on">Service</button><button type="button" id="tMedia">Media</button></div><h2 id="planN">Order of service</h2><div id="list"></div></section>
+  <nav id="ctl" aria-label="Controls for the PC">
+    <button type="button" data-op="prev" class="step">◀ Back</button>
+    <button type="button" data-op="next" class="step">Forward ▶</button>
+    <button type="button" data-op="present" class="go">Present Next</button>
+    <button type="button" data-op="black" id="bBlack">Black</button>
+    <button type="button" data-op="logo" id="bLogo">Logo</button>
+    <button type="button" data-op="clear">Clear</button>
+    <button type="button" data-op="music-toggle" id="bMusic">Music</button>
+  </nav>
+</div>
+<div id="toast" role="alert" hidden></div>
+<div id="pin" hidden><form><h2>Enter the companion PIN</h2><p>On the PC: Settings → Companion. This tablet remembers it.</p><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="Companion PIN"><div class="err" id="pinErr" role="alert"></div><button type="submit">Unlock</button></form></div>
+<script type="module">
+import { createStage, frameOf, sanitizeSlideHtml } from '/js/core/render.js';
+import { createEncoder, createDecoder } from '/js/core/wire.js';
+
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem('ssd.mvpad.' + k) || ''; } catch (e) { return ''; } }, set(k, v) { try { localStorage.setItem('ssd.mvpad.' + k, v); } catch (e) { /* private mode */ } } };
+const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+const SID = rnd().slice(0, 12), KEY = rnd();
+let did = store.get('did'); if (!did) { did = rnd().slice(0, 12); store.set('did', did); }
+let pin = store.get('pin');
+
+let toastT = 0;
+function toast(t, bad) { $('toast').textContent = t; $('toast').className = bad ? 'bad' : ''; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, bad ? 5000 : 2200); }
+function conn(state, text) { $('conn').className = state; $('conn').lastElementChild.textContent = text; }
+
+// ---- the companion on the PC (asks for its PIN on Wi-Fi)
+const withPin = (u) => u + (pin ? (u.includes('?') ? '&' : '?') + 'pin=' + encodeURIComponent(pin) : '');
+function askPin(err) { $('pinErr').textContent = err || ''; if ($('pin').hidden) { $('pin').hidden = false; $('pinIn').value = ''; $('pinIn').focus(); } }
+async function api(path) {
+  const r = await fetch(withPin('/api/' + path), { cache: 'no-store' });
+  if (r.status === 401 || r.status === 403) { askPin(pin ? 'That PIN is not right.' : ''); throw new Error('The PC asks for its PIN.'); }
+  return r.json();
+}
+$('pin').firstElementChild.addEventListener('submit', async (e) => {
+  e.preventDefault(); pin = $('pinIn').value.trim(); if (!pin) return;
+  try { const r = await fetch(withPin('/api/control/ping'), { cache: 'no-store' }); if (r.status === 401 || r.status === 403) { $('pinErr').textContent = 'That PIN is not right.'; return; } store.set('pin', pin); $('pin').hidden = true; toast('Unlocked.'); poll(); pollCams(); } catch (x) { $('pinErr').textContent = 'The PC did not answer.'; }
+});
+let sending = 0;
+async function send(op, btn) {
+  if (sending > 2) return;
+  sending++; if (btn) btn.disabled = true;
+  try { const j = await api('control/' + op); if (!j.ok) toast(j.error || 'The PC could not do that.', true); if (j.status) paintStatus(j.status); return !!j.ok; }
+  catch (e) { toast(e.message || 'The PC did not answer.', true); return false; }
+  finally { sending--; if (btn) btn.disabled = false; }
+}
+$('ctl').addEventListener('click', (e) => { const b = e.target.closest('button[data-op]'); if (b) send(b.dataset.op, b); });
+$('find').addEventListener('submit', async (e) => { e.preventDefault(); const q = $('q').value.trim(); if (!q) return; if (await send('goto?q=' + encodeURIComponent(q))) { $('q').value = ''; $('q').blur(); } });
+$('full').onclick = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().catch(() => toast('Full screen is not available here.', true)); };
+
+// ---- Next and Live, drawn with the projector's own renderer
+const S = { live: null, index: 0, blank: null, next: null, nextIndex: 0, same: false, plan: null };
+const lStage = createStage($('lPic'), { placeholderOnly: true }), nStage = createStage($('nPic'), { placeholderOnly: true });
+const count = (c) => (c && c.deck && c.deck.frames ? c.deck.frames.length : c ? 1 : 0);
+function clean(c) {
+  if (c && c.deck && Array.isArray(c.deck.frames)) c.deck.frames.forEach((f) => { if (!f) return; if (typeof f.html === 'string') f.html = sanitizeSlideHtml(f.html); if (Array.isArray(f.cols)) f.cols.forEach((x) => { if (x && typeof x.html === 'string') x.html = sanitizeSlideHtml(x.html); }); });
+  return c;
+}
+function upNext() {
+  const c = S.live;
+  if (c && S.same && S.nextIndex !== S.index && S.nextIndex < count(c)) return { c, i: S.nextIndex, slide: true };
+  // Something else is waiting on Next: Present shows that, so it goes in the box (Forward still steps the slides).
+  if (S.next && !S.same && !(c && S.next.id === c.id)) return { c: S.next, i: S.nextIndex || 0 };
+  if (c && S.index < count(c) - 1) return { c, i: S.index + 1, slide: true };
+  return null;
+}
+function paint() {
+  const c = S.live, n = count(c);
+  $('lT').textContent = c ? c.title || '' : ''; $('lE').hidden = !!c || S.blank === 'logo'; $('lE').textContent = S.blank === 'black' ? 'Black screen' : 'Nothing on screen';
+  $('lP').textContent = [n > 1 ? (S.index + 1) + ' / ' + n : '', S.blank === 'black' ? 'BLACK' : S.blank === 'logo' ? 'LOGO' : ''].filter(Boolean).join(' · ');
+  lStage.setBlank(S.blank); lStage.show(c ? frameOf(c, S.index) : null);
+  const u = upNext();
+  $('nE').hidden = !!u; $('nE').textContent = c ? 'End of this item' : 'Nothing picked yet';
+  $('nT').textContent = u ? (u.slide ? 'Next slide' : u.c.title || '') : ''; $('nP').textContent = u && count(u.c) > 1 ? (u.i + 1) + ' / ' + count(u.c) : '';
+  nStage.show(u ? frameOf(u.c, u.i) : null);
+  $('bBlack').classList.toggle('on', S.blank === 'black'); $('bLogo').classList.toggle('on', S.blank === 'logo');
+  $('bBlack').setAttribute('aria-pressed', S.blank === 'black'); $('bLogo').setAttribute('aria-pressed', S.blank === 'logo');
+}
+function paintPlan() {
+  if (side !== 'plan') return;
+  const p = S.plan, box = $('list'); $('planN').textContent = (p && p.name) || 'Order of service';
+  const at = box.scrollTop; box.replaceChildren(); let cur = null;
+  if (!p || !Array.isArray(p.items) || !p.items.length) { const d = document.createElement('div'); d.className = 'hd'; d.textContent = 'No plan is open on the PC.'; box.append(d); return; }
+  p.items.forEach((it, i) => {
+    const el = document.createElement(it.e ? 'div' : 'button');
+    el.className = it.e ? 'hd' : 'pt ' + (['now', 'next', 'done'].includes(it.st) ? it.st : ''); el.append(it.t || 'Part ' + (i + 1));
+    if (!it.e) { el.type = 'button'; const s = document.createElement('small'); s.textContent = [it.m, it.role].filter(Boolean).join(' · '); if (s.textContent) el.append(s); el.onclick = () => send('plan-show?n=' + (i + 1), el); }
+    if (it.st === 'now') cur = el; box.append(el);
+  });
+  const key = p.items.findIndex((x) => x.st === 'now');
+  if (cur && key !== paintPlan.key) cur.scrollIntoView({ block: 'center' }); else box.scrollTop = at;
+  paintPlan.key = key;
+}
+
+// ---- videos and pictures in the PC's media folder (a tap puts one on Next)
+let side = 'plan';
+async function paintMedia() {
+  const box = $('list'); $('planN').textContent = 'Videos and pictures on the PC'; box.replaceChildren();
+  let list = []; try { list = await api('media'); } catch (e) { return; }
+  if (side !== 'media') return;
+  list = (Array.isArray(list) ? list : []).filter((f) => /^(video|image|audio)\//.test(f.type || '') && !/^Test streams\//.test(f.name));
+  box.replaceChildren(...(list.length ? list.map((f) => { const b = document.createElement('button'), s = document.createElement('small'); b.type = 'button'; b.className = 'pt'; b.append(f.name.replace(/\.[^.]+$/, '')); s.textContent = f.type.startsWith('image') ? 'Picture' : f.type.startsWith('audio') ? 'Music' : 'Video'; b.append(s); b.onclick = () => send('goto?q=' + encodeURIComponent('media:' + f.name), b); return b; })
+    : [Object.assign(document.createElement('div'), { className: 'hd', textContent: 'The media folder on the PC is empty.' })]));
+}
+function setSide(v) { side = v; $('tPlan').classList.toggle('on', v === 'plan'); $('tMedia').classList.toggle('on', v === 'media'); if (v === 'plan') { paintPlan.key = null; paintPlan(); } else paintMedia(); }
+$('tPlan').onclick = () => setSide('plan'); $('tMedia').onclick = () => setSide('media');
+
+// ---- the view on the stream: the Studio's scenes on the PC
+let sceneKey = '';
+function paintScenes(list) {
+  const key = JSON.stringify(list); if (key === sceneKey) return; sceneKey = key;
+  $('scenes').hidden = !list.length;
+  $('scenes').replaceChildren(...list.map((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.n; b.className = s.on ? 'on' : ''; b.setAttribute('aria-pressed', !!s.on); b.onclick = () => send('goto?q=' + encodeURIComponent('scene:' + s.n), b); return b; }));
+}
+
+// ---- the live link (same one the stage screens use)
+let tx = null, ws = null, wait = 1000, heard = 0;
+const hello = () => tx && tx({ t: 'hello', sid: SID, v: 1, slot: 1, kind: 'lan', name: 'Multiview tablet', dev: 'Android tablet', did, w: innerWidth, h: innerHeight });
+function onMsg(m) {
+  if (!m || !m.t || (m.to && m.to !== SID)) return;
+  heard = Date.now(); if (!$('conn').classList.contains('on') && m.t !== 'bye') conn('on', 'Connected to the PC');
+  switch (m.t) {
+    case 'ping': tx && tx({ t: 'alive' }); break;
+    case 'host': hello(); break;
+    case 'cfg': if (m.cfg && m.cfg.aspect) { const a = m.cfg.aspect; document.documentElement.style.setProperty('--ar', a); lStage.setAspect(a); nStage.setAspect(a); } paint(); break;
+    case 'style': lStage.applyStyle(m.style || {}); nStage.applyStyle(m.style || {}); paint(); break;
+    case 'live': S.live = clean(m.cue); S.index = m.index || 0; S.blank = m.blank || null; paint(); break;
+    case 'go': S.index = m.index || 0; if (S.blank === 'black') S.blank = null; paint(); break;
+    case 'blank': S.blank = m.mode || null; paint(); break;
+    case 'next': S.same = !!m.same; S.nextIndex = m.index || 0; if (!m.same && !m.keep) S.next = clean(m.cue); paint(); break;
+    case 'plan': S.plan = m.plan || null; if (side === 'plan') paintPlan(); break;
+    case 'note': if (m.text) toast(String(m.text), true); break;
+    case 'bye': conn('off', 'SSDesk was closed on the PC'); break;
+    default: break;
+  }
+}
+function connect() {
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws?role=display&room=stage');
+  ws.binaryType = 'arraybuffer';
+  const dec = createDecoder(onMsg);
+  ws.onopen = () => { wait = 1000; heard = Date.now(); const enc = createEncoder((s) => ws.send(s), (b) => ws.send(b)); tx = (m) => { try { enc(Object.assign({ from: SID, key: KEY }, m)); } catch (e) { /* closing */ } }; conn('', 'Waiting for SSDesk on the PC…'); hello(); };
+  ws.onmessage = (e) => (typeof e.data === 'string' ? dec.text(e.data) : dec.binary(e.data));
+  ws.onclose = () => { tx = null; conn('off', 'PC not found, trying again…'); setTimeout(connect, wait); wait = Math.min(wait * 2, 8000); };
+}
+setInterval(() => { if (document.hidden || !tx) return; const q = Date.now() - heard; if (q > 40000) { heard = Date.now(); ws.close(); } else if (q > 15000) hello(); }, 5000);
+
+// ---- status: music, projector, test stream
+let noProj = false;
+function paintStatus(s) {
+  const m = s.music && s.music.playing; $('bMusic').classList.toggle('on', !!m); $('bMusic').textContent = m ? 'Pause music' : 'Music';
+  $('tabs').hidden = !s.pad; paintScenes(Array.isArray(s.scenes) ? s.scenes : []);
+  if (!s.projector !== noProj) { noProj = !s.projector; if (noProj) toast('No projector is open on the PC. Open it there first.', true); }
+}
+async function poll() {
+  if (document.hidden || !$('pin').hidden) return;
+  try {
+    const j = await api('status');
+    if (!j.open) conn('off', 'SSDesk is not open on the PC'); else if (j.status) { if (heard && Date.now() - heard < 15000) conn('on', 'Connected to the PC'); paintStatus(j.status); }
+    const k = await api('testsink/status'); const on = k.state === 'receiving';
+    $('stream').hidden = !on; $('stream').className = 'pill rec'; if (on) { const t = Math.floor(k.seconds || 0); $('stream').textContent = '● Test stream ' + String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+  } catch (e) { /* shown by the connection line or the PIN box */ }
+}
+
+// ---- cameras the companion can reach: tablets and phones on USB or Wi-Fi, and network cameras (?cam=Name|http://…)
+const extra = new URLSearchParams(location.search).getAll('cam').map((x) => { const i = x.indexOf('|'); return { id: 'x' + x, name: x.slice(0, i), snap: '/api/cam/relay?u=' + encodeURIComponent(x.slice(i + 1)) }; }).filter((c) => c.name);
+let camKey = null;
+async function pollCams() {
+  if (document.hidden || !$('pin').hidden) return;
+  let list = extra.slice();
+  try { const j = await api('phonecam/list'); list = list.concat((j.phones || []).filter((p) => p.paired).map((p) => ({ id: p.id, name: p.name || 'Phone camera', video: '/api/phonecam/video?id=' + encodeURIComponent(p.id) }))); } catch (e) { return; }
+  const key = list.map((c) => c.id).join(); if (key === camKey) return; camKey = key;
+  $('cams').replaceChildren(...(list.length ? list.map(camBox) : [Object.assign(document.createElement('p'), { className: 'nocam', textContent: 'No phone, tablet or network camera is connected to the PC.' })]));
+}
+function camBox(c) {
+  const b = document.createElement('button'), img = new Image(), s = document.createElement('span');
+  b.type = 'button'; b.className = 'cam'; b.setAttribute('aria-label', c.name + ': tap to make big or small'); s.textContent = c.name; img.alt = ''; b.append(img, s);
+  b.onclick = () => b.classList.toggle('big');
+  if (c.video) { img.onerror = () => { s.textContent = c.name + ' · no picture'; setTimeout(() => { if (b.isConnected) img.src = withPin(c.video + '&t=' + Date.now()); }, 4000); }; img.onload = () => { s.textContent = c.name; }; img.src = withPin(c.video); }
+  else { const again = (ms) => setTimeout(() => { if (!b.isConnected) return; if (document.hidden) again(1000); else img.src = withPin(c.snap + '&t=' + Date.now()); }, ms); img.onload = () => { s.textContent = c.name; again(100); }; img.onerror = () => { s.textContent = c.name + ' · no picture'; again(3000); }; again(0); }
+  return b;
+}
+
+const tick = () => { $('clock').textContent = new Date().toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', hour12: false }); };
+let lock = null; const awake = () => { if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then((l) => { lock = l; }).catch(() => {}); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { awake(); hello(); poll(); pollCams(); } });
+tick(); setInterval(tick, 1000); awake(); paint(); paintPlan(); connect(); poll(); setInterval(poll, 2000); pollCams(); setInterval(pollCams, 5000);
+</script>
+</body>
+</html>

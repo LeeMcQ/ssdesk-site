@@ -1,0 +1,1 @@
+import{h as n,clear as d}from"./util.js";export function qrInto(t,r,p,a,c=5,i=2){return d(t),import("../../vendor/qrcode.min.js").then(o=>{const e=o.default(0,"M");e.addData(r),e.make(),d(t),t.append(n("img",{src:e.createDataURL(c,i),alt:p})),a&&t.append(n("div.note",a))}).catch(()=>{t.append(n("div.note","The QR code could not be drawn. Copy the link instead."))})}
